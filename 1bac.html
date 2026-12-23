@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>الأولى باك علوم — التاريخ والجغرافيا | H&G Pro</title>
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .top-row {
+      max-width: 980px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; }
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+    .controls {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tabs { display: flex; gap: 8px; }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #062033;
+      border-color: transparent;
+    }
+    .search {
+      flex: 1;
+      min-width: 210px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    main {
+      max-width: 980px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .badge {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+    }
+    .card h3 { margin: 0; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .btn {
+      margin-top: auto;
+      background: var(--accent-2);
+      color: #062211;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 760px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .close-btn {
+      background: #334155;
+      color: var(--text);
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .axis {
+      background: var(--card-2);
+      border-right: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+    .concepts { margin-top: 14px; display: grid; gap: 8px; }
+    .concept {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div class="brand">H&amp;G Pro — الأولى باك علوم</div>
+      <a class="back-link" href="/index.html">الرئيسية</a>
+    </div>
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab active" data-subject="history">التاريخ</button>
+        <button class="tab" data-subject="geography">الجغرافيا</button>
+      </div>
+      <input id="searchInput" class="search" type="search" placeholder="ابحث في الدروس أو المفاهيم..." />
+    </div>
+  </header>
+
+  <main>
+    <div id="lessonsGrid" class="grid"></div>
+  </main>
+
+  <div id="lessonModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="modalMeta" class="badge"></div>
+          <h2 id="modalTitle" style="margin:6px 0 0;font-size:1.15rem;"></h2>
+        </div>
+        <button id="closeModal" class="close-btn">إغلاق</button>
+      </div>
+      <p id="modalIntro" style="color:var(--muted);"></p>
+      <div id="modalAxes"></div>
+      <h3 style="margin-top:18px;">المفاهيم والمصطلحات</h3>
+      <div id="modalConcepts" class="concepts"></div>
+    </div>
+  </div>
+  <script src="/lessons_1bac.js"></script>
+  <script>
+    (function () {
+      const data = typeof LESSONS_1BAC !== "undefined" ? LESSONS_1BAC : [];
+      let currentSubject = "history";
+      let query = "";
+
+      const grid = document.getElementById("lessonsGrid");
+      const searchInput = document.getElementById("searchInput");
+      const tabs = Array.from(document.querySelectorAll(".tab"));
+      const modal = document.getElementById("lessonModal");
+      const closeModal = document.getElementById("closeModal");
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderGrid() {
+        const q = query.trim().toLowerCase();
+        const filtered = data.filter((lesson) => {
+          if (lesson.subject !== currentSubject) return false;
+          if (!q) return true;
+          const inTitle = (lesson.title || "").toLowerCase().includes(q);
+          const inIntro = (lesson.intro || "").toLowerCase().includes(q);
+          const inConcepts = (lesson.concepts || []).some(
+            (c) => (c.term || "").toLowerCase().includes(q) || (c.def || "").toLowerCase().includes(q)
+          );
+          return inTitle || inIntro || inConcepts;
+        });
+
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="card"><p>لا توجد نتائج مطابقة لبحثك.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((lesson) => {
+            const label = lesson.subject === "history" ? "تاريخ" : "جغرافيا";
+            return `
+              <article class="card">
+                <span class="badge">${label} • درس ${escapeHtml(lesson.number)}</span>
+                <h3>${escapeHtml(lesson.title)}</h3>
+                <p>${escapeHtml(lesson.intro)}</p>
+                <button class="btn" type="button" data-open-id="${escapeHtml(lesson.id)}">قراءة الدرس</button>
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function openLesson(id) {
+        const lesson = data.find((item) => item.id === id);
+        if (!lesson) return;
+
+        const label = lesson.subject === "history" ? "التاريخ" : "الجغرافيا";
+        document.getElementById("modalMeta").textContent = `${label} • الدرس ${lesson.number}`;
+        document.getElementById("modalTitle").textContent = lesson.title;
+        document.getElementById("modalIntro").textContent = lesson.intro || "";
+
+        const axesEl = document.getElementById("modalAxes");
+        axesEl.innerHTML = (lesson.axes || [])
+          .map((axis) => {
+            const pts = (axis.points || [])
+              .map((p) => `<li>${escapeHtml(p)}</li>`)
+              .join("");
+            return `
+              <section class="axis">
+                <h3 style="margin:0 0 6px;font-size:1rem;">${escapeHtml(axis.heading)}</h3>
+                ${axis.summary ? `<p style="margin:0 0 8px;color:var(--muted);">${escapeHtml(axis.summary)}</p>` : ""}
+                ${pts ? `<ul style="margin:0;padding-right:18px;">${pts}</ul>` : ""}
+              </section>
+            `;
+          })
+          .join("");
+
+        const conceptsEl = document.getElementById("modalConcepts");
+        const concepts = lesson.concepts || [];
+        conceptsEl.innerHTML = concepts.length
+          ? concepts
+              .map(
+                (c) => `
+                  <div class="concept">
+                    <strong>${escapeHtml(c.term)}:</strong>
+                    <span style="color:var(--muted);">${escapeHtml(c.def)}</span>
+                  </div>
+                `
+              )
+              .join("")
+          : `<p style="color:var(--muted);">لا توجد مصطلحات مسجلة لهذا الدرس.</p>`;
+
+        modal.classList.add("open");
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          currentSubject = tab.dataset.subject;
+          tabs.forEach((t) => t.classList.toggle("active", t === tab));
+          renderGrid();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        query = e.target.value;
+        renderGrid();
+      });
+
+      grid.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-open-id]");
+        if (btn) openLesson(btn.dataset.openId);
+      });
+
+      closeModal.addEventListener("click", () => modal.classList.remove("open"));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      if (!data.length) {
+        grid.innerHTML = `<div class="card"><p>تعذر تحميل بيانات الدروس. تأكد من وجود <code>lessons_1bac.js</code> في نفس المجلد.</p></div>`;
+      } else {
+        renderGrid();
+      }
+    })();
+  </script>
+</body>
+</html>

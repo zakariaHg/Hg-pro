@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التمارين والأنشطة — H&G Pro</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1120; color: #f8fafc; padding: 20px 16px 60px; line-height: 1.8; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .back { color: #fbbf24; text-decoration: none; font-weight: 700; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 22px; }
+    .tab-btn { background: #111827; color: #cbd5e1; border: 1px solid #334155; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+    .tab-btn.active { background: #fbbf24; color: #0b1120; border-color: #fbbf24; font-weight: 700; }
+    .card { background: #111827; border: 1px solid #334155; border-radius: 16px; padding: 20px; margin-bottom: 14px; }
+    .opt { display: block; width: 100%; text-align: right; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 10px 14px; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+    .ok { border-color: #34d399; color: #6ee7b7; }
+    .no { border-color: #f87171; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./index.html">← الرئيسية</a>
+    <h1>التمارين والأنشطة</h1>
+    <div class="tabs">
+      <button class="tab-btn" data-tab="mcq">اختبارات QCM</button>
+      <button class="tab-btn" data-tab="terms">بنك المصطلحات</button>
+      <button class="tab-btn" data-tab="method">منهجية الوثائق</button>
+    </div>
+    <div id="panel"></div>
+  </div>
+  <script>
+    const qcm = [
+      { q: "ما هو الحدث المباشر لاندلاع الحرب العالمية الأولى سنة 1914؟", opts: ["أزمة 1929", "اغتيال ولي عهد النمسا", "معاهدة فاس"], ans: 1 },
+      { q: "ما المؤشر الذي يدمج الصحة والتعليم ومستوى العيش؟", opts: ["PIB", "IDH", "INDH"], ans: 1 }
+    ];
+    const terms = [
+      { t: "التركيز الرأسمالي", d: "اندماج المقاولات والمؤسسات المالية لتشكيل تكتلات اقتصادية كبرى." },
+      { t: "الاندماج الجهوي", d: "تنسيق السياسات والأسواق بين دول متقاربة لتحقيق منافع مشتركة." }
+    ];
+    const method = [
+      { t: "التاريخ", d: "السياق التاريخي (الزمن، المكان، الموضوع) ← استخراج المعطيات ← الربط والتركيب." },
+      { t: "الجغرافيا", d: "وصف الظاهرة المجالية ← التفسير (عوامل طبيعية/بشرية/تنظيمية) ← التعميم." }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const panel = document.getElementById("panel");
+
+    function render(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "mcq") {
+        panel.innerHTML = qcm.map((item, idx) => `
+          <div class="card">
+            <strong>${idx + 1}. ${item.q}</strong>
+            ${item.opts.map((o, i) => `<button class="opt" data-q="${idx}" data-i="${i}">${o}</button>`).join("")}
+          </div>
+        `).join("");
+      } else if (tab === "terms") {
+        panel.innerHTML = terms.map(x => `<div class="card"><strong>${x.t}</strong><p>${x.d}</p></div>`).join("");
+      } else {
+        panel.innerHTML = method.map(x => `<div class="card"><strong>${x.t}</strong><p>${x.d}</p></div>`).join("");
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => render(b.dataset.tab)));
+    panel.addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt");
+      if (!btn) return;
+      const q = qcm[Number(btn.dataset.q)];
+      const chosen = Number(btn.dataset.i);
+      btn.parentElement.querySelectorAll(".opt").forEach((el, i) => {
+        el.classList.remove("ok", "no");
+        if (i === q.ans) el.classList.add("ok");
+        else if (i === chosen) el.classList.add("no");
+      });
+    });
+
+    render(["mcq", "terms", "method"].includes(params.get("tab")) ? params.get("tab") : "mcq");
+  </script>
+</body>
+</html>

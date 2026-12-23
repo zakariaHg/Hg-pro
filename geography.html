@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>الجغرافيا — H&G Pro</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #34d399;
+      --m1-title: #6ee7b7;
+      --m1-badge: #059669;
+      --m2-title: #7dd3fc;
+      --m2-badge: #0284c7;
+      --ok: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.95; padding: 20px 16px 64px; }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { text-decoration: none; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 0.9rem; }
+    .tab.active { color: var(--bg); background: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .toc { position: sticky; top: 10px; z-index: 10; display: flex; gap: 8px; overflow-x: auto; padding: 10px; background: rgba(17,24,39,0.95); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; }
+    .toc a { white-space: nowrap; text-decoration: none; color: #cbd5e1; background: var(--card); padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; border: 1px solid transparent; }
+    .toc a.m1-link { border-color: rgba(110, 231, 183, 0.35); color: var(--m1-title); }
+    .toc a.m2-link { border-color: rgba(125, 211, 252, 0.35); color: var(--m2-title); }
+    .module-title { margin: 26px 0 12px; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+    .module-title.m1 { color: var(--m1-title); }
+    .module-title.m2 { color: var(--m2-title); }
+    .lesson { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; scroll-margin-top: 72px; position: relative; overflow: hidden; }
+    .lesson.m1 { border-right: 4px solid var(--m1-badge); }
+    .lesson.m2 { border-right: 4px solid var(--m2-badge); }
+    .lesson-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid rgba(148,163,184,0.16); }
+    .lesson-title-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; }
+    .lesson-chip { font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .m1 .lesson-chip { background: rgba(5,150,105,0.22); color: var(--m1-title); border: 1px solid rgba(110,231,183,0.35); }
+    .m2 .lesson-chip { background: rgba(2,132,199,0.22); color: var(--m2-title); border: 1px solid rgba(125,211,252,0.35); }
+    .lesson-head h3 { margin: 0; font-size: 1.18rem; letter-spacing: -0.01em; }
+    .m1 .lesson-head h3 { background: linear-gradient(90deg, #d1fae5, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .m2 .lesson-head h3 { background: linear-gradient(90deg, #e0f2fe, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .done-btn { background: var(--card); color: #e2e8f0; border: 1px solid var(--border); padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; }
+    .done-btn.is-done { background: rgba(56,189,248,0.16); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    h4 { color: #6ee7b7; margin: 18px 0 6px; font-size: 1.02rem; }
+    p, li { color: #cbd5e1; }
+    .terms { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-top: 14px; }
+    .summary { border-right: 4px solid var(--accent); padding-right: 14px; color: #f1f5f9; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="nav-links">
+        <a class="back" href="./index.html">← الرئيسية</a>
+        <a class="back" href="./history.html?module=all">التاريخ</a>
+        <a class="back" href="./exams.html">الامتحانات</a>
+      </div>
+      <div class="tabs" id="module-tabs">
+        <a class="tab" data-m="m1" href="./geography.html?module=m1">المجزوءة 1</a>
+        <a class="tab" data-m="m2" href="./geography.html?module=m2">المجزوءة 2</a>
+        <a class="tab" data-m="all" href="./geography.html?module=all">الكل</a>
+      </div>
+    </div>
+    <nav class="toc" id="toc"></nav>
+    <div id="content"></div>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "m1",
+        badge: "م1",
+        title: "المجزوءة الأولى: مقاربات كبرى لتناول المجال العالمي",
+        lessons: [
+          {
+            id: "g-m1-l1",
+            title: "1. مفهوم التنمية: تعدد المقاربات، التقسيمات الكبرى للعالم",
+            intro: "تطورت مقاربات التنمية من التركيز الضيق على النمو الاقتصادي نحو مقاربات شمولية تجمع بين البعد الاجتماعي والبيئي، مما يبرز تبايناً مركباً بين دول الشمال ودول الجنوب.",
+            chapters: [
+              { h: "1. تعدد مقاربات التنمية ومؤشراتها", t: "تعتمد المقاربة الاقتصادية على الناتج الداخلي الخام (PIB) والدخل الفردي لقياس حجم الإنتاج، لكنها لا تكفي لرصد جودة الحياة. لذلك برزت المقاربة الاجتماعية عبر مؤشر التنمية البشرية (IDH) الذي يدمج أمد الحياة عند الولادة، مستوى التمدرس، والدخل الوطني الخام للفرد. وتضيف المقاربة المستدامة البعد البيئي وتكافؤ الفرص بين الأجيال." },
+              { h: "2. التقسيمات الكبرى للعالم حسب التنمية", t: "يُصنّف العالم عادة إلى دول الشمال المتقدمة ذات الاقتصادات المتنوعة، البحث العلمي المتطور، والخدمات ذات القيمة المضافة العالية، مقابل دول الجنوب النامية التي تعاني من هشاشة البنيات والتبعية التكنولوجية. غير أن هذا التقسيم لم يعد جامداً مع صعود قوى ناشئة (الصين، البرازيل، الهند، كوريا الجنوبية) وتنامي جيوب الفقر داخل الشمال." },
+              { h: "3. حدود المؤشرات والتفاوتات المجالية", t: "تُخفي المعدلات الوطنية الفوارق الداخلية بين الحواضر والبوادي، وبين الجهات، وبين الفئات الاجتماعية والنوع الاجتماعي. كما تتأثر التنمية بالمديونية الخارجية، التقلبات المناخية، والحكامة المؤسساتية." }
+            ],
+            terms: [
+              { k: "مؤشر التنمية البشرية (IDH)", v: "مؤشر تركيبي يتراوح بين 0 و1 يقيس التطور عبر الصحة والتعليم ومستوى المعيشة." },
+              { k: "التنمية المستدامة", v: "تنمية توازن بين النمو الاقتصادي، العدالة الاجتماعية، وصون الموارد البيئية." }
+            ],
+            summary: "التنمية مفهوم متعدد الأبعاد تتداخل فيه المؤشرات الكمية والنوعية، وتكشف عن خريطة عالمية متحركة."
+          },
+          {
+            id: "g-m1-l2",
+            title: "2. المجال المغربي: الموارد الطبيعية والبشرية وتدبيرها",
+            intro: "يجمع المجال المغربي بين تنوع جغرافي ومناخي يتيح موارد متعددة، وبين إكراهات بنيوية تستدعي الانتقال من الاستغلال المباشر إلى التدبير المستدام.",
+            chapters: [
+              { h: "1. وضعية الموارد الطبيعية وإكراهاتها", t: "تتميز الموارد المائية بندرة نسبية وتفاوت مجالي حاد بين الشمال والجنوب، مع تراجع حقين السدود بفعل الجفاف والتبخر. وتواجه التربة والغطاء الغابوي التعرية، الرعي الجائر، والتصحر، بينما تبقى الثروات البحرية والمعدنية عرضة للاستنزاف وتقلبات الأسواق." },
+              { h: "2. وضعية الموارد البشرية والتحديات", t: "عرف المغرب انتقالاً ديمغرافياً نحو انخفاض الخصوبة وارتفاع نسبة الساكنة في سن النشاط، لكن تثمين هذا الرأسمال يواجه تحديات البطالة، ملاءمة التكوين مع سوق الشغل، الفوارق المجالية في الخدمات، والهجرة الداخلية والخارجية." },
+              { h: "3. السياسات العمومية للتدبير والحكامة", t: "اعتمد المغرب سياسة السدود الكبرى، الربط المائي بين الأحواض، وتحلية مياه البحر لتأمين الماء الشروب والفلاحي. وفي القطاع الفلاحي والغابوي أطلقت استراتيجيات الجيل الأخضر وغابات المغرب، كما عززت المبادرة الوطنية للتنمية البشرية (INDH) الإدماج الاقتصادي والاجتماعي." }
+            ],
+            terms: [
+              { k: "الموارد الطبيعية", v: "عناصر الوسط الطبيعي القابلة للاستغلال الاقتصادي والاجتماعي (ماء، تربة، غابة، معادن، بحر)." },
+              { k: "INDH", v: "برنامج تنموي أُطلق سنة 2005 لتقليص الفقر والهشاشة ودعم البنيات والخدمات الأساسية." }
+            ],
+            summary: "يفرض الضغط المناخي والديمغرافي على المغرب حكامة مائية وبيئية وبشرية أكثر نجاعة واستدامة."
+          },
+          {
+            id: "g-m1-l3",
+            title: "3. الاختيارات الكبرى لسياسة إعداد التراب الوطني",
+            intro: "تُعدّ سياسة إعداد التراب الوطني أداة استراتيجية لتنظيم المجال المغربي وتقليص الفوارق الجهوية عبر تخطيط يوازن بين الفعالية الاقتصادية والعدالة المجالية.",
+            chapters: [
+              { h: "1. الاختيارات الكبرى والتوجهات", t: "ترتكز على أربعة اختيارات: تدعيم التلاحم الاجتماعي والمجالي بين المناطق، تنمية العالم القروي وتأهيله، تحديث الاقتصاد الوطني وتنويع أنشطته، والمحافظة على البيئة وتدبير المخاطر الطبيعية." },
+              { h: "2. الآليات التنظيمية والتنزيل الجهوي", t: "تُفعّل عبر التوجيه الوطني لإعداد التراب، التصاميم الجهوية لإعداد التراب (SRAT)، والمخططات القطاعية الكبرى (البنيات التحتية، الأقطاب الاقتصادية، الطاقات المتجددة)، مع تكريس الجهوية المتقدمة لتعزيز القرب." },
+              { h: "3. الرهانات والإكراهات العملية", t: "تواجه صعوبات التمويل، تفاوت الجاذبية الاستثمارية بين الجهات، هشاشة بعض المناطق الجبلية والواحية، والحاجة إلى تنسيق محكم بين الاستثمار العمومي والخاص." }
+            ],
+            terms: [
+              { k: "إعداد التراب الوطني", v: "سياسة عمومية تهدف إلى تنظيم المجال وتوزيع السكان والأنشطة بشكل متوازن ومستدام." },
+              { k: "الجهوية المتقدمة", v: "تنظيم ترابي يوسع اختصاصات الجهات ومواردها لتدبير التنمية المحلية." }
+            ],
+            summary: "تشكل سياسة إعداد التراب إطاراً جامعاً لتحقيق الإنصاف المجالي وتثمين مؤهلات الجهات."
+          }
+        ]
+      },
+      {
+        id: "m2",
+        badge: "م2",
+        title: "المجزوءة الثانية: نماذج من اقتصادات متباينة وتحديات العولمة",
+        lessons: [
+          {
+            id: "g-m2-l1",
+            title: "1. الولايات المتحدة الأمريكية: قوة اقتصادية عظمى",
+            intro: "تحافظ الولايات المتحدة الأمريكية على موقعها كقوة اقتصادية عظمى بفضل تكامل مؤهلاتها الطبيعية والبشرية، وتنظيمها الرأسمالي المرن، وقدرتها المستمرة على قيادة الابتكار.",
+            chapters: [
+              { h: "1. مظاهر القوة الاقتصادية والمجالية", t: "تتميز بفعالية فلاحية كبرى (السهول الكبرى، كاليفورنيا) واندماج في سلاسل الصناعة والخدمات (الحزام الصناعي، وادي السيليكون، وول ستريت). وتقود شركاتها متعددة الجنسيات قطاعات التكنولوجيا، الذكاء الاصطناعي، الدفاع، والمال، كما يحتفظ الدولار بدور محوري في الاحتياط والمبادلات." },
+              { h: "2. العوامل المفسرة للتفوق", t: "تجمع بين مجال واسع وغني بالمعادن والطاقة والتربة، وساكنة نشطة تستقطب الكفاءات العالمية، ونظام مالي متطور، واستثمار ضخم في البحث العلمي والجامعات، إضافة إلى إطار قانوني ومؤسساتي يدعم المقاولة." },
+              { h: "3. التحديات الاقتصادية والجيوسياسية", t: "تواجه عجزاً تجارياً ومالياً متكرراً، ارتفاع المديونية العمومية، ومنافسة متصاعدة من الصين والاتحاد الأوروبي. وداخلياً تبرز فوارق اجتماعية ومجالية، وخارجياً تتعاظم رهانات سلاسل التوريد والتحول الطاقي." }
+            ],
+            terms: [
+              { k: "قوة اقتصادية عظمى", v: "دولة تمتلك ثقلاً إنتاجياً ومالياً وتكنولوجياً وعسكرياً يؤثر في النظام العالمي." },
+              { k: "الشركات متعددة الجنسيات", v: "مجموعات اقتصادية تدير فروعاً وشبكات إنتاج وتمويل عبر عدة دول." }
+            ],
+            summary: "تستند القوة الأمريكية إلى الابتكار والرأسمالية والنفوذ المالي، مع تحديات العجز والمنافسة الدولية."
+          },
+          {
+            id: "g-m2-l2",
+            title: "2. الاتحاد الأوروبي: إندماج جهوي ومكانة عالمية",
+            intro: "يُعدّ الاتحاد الأوروبي نموذجاً متقدماً للتكتل الجهوي الذي انتقل من التعاون القطاعي إلى الاندماج الاقتصادي والمؤسساتي، مما عزز وزنه التجاري والدولي.",
+            chapters: [
+              { h: "1. مراحل وآليات الاندماج الجهوي", t: "بدأ بالمجموعة الأوروبية للفحم والفولاذ (1951) ومعاهدة روما (1957)، ثم تطور نحو السوق الموحدة، العملة الموحدة (الأورو)، والسياسات المشتركة (السياسة الفلاحية المشتركة PAC، السياسة التجارية، وصناديق التماسك الجهوي)." },
+              { h: "2. حصيلة الاندماج ومظاهر القوة", t: "حقق حرية تنقل السلع والخدمات والرساميل والأشخاص، ورفع من القوة التفاوضية للدول الأعضاء في التجارة والمعايير الدولية، مع تكامل صناعي وخدماتي يجمع بين دول ذات مستويات متقاربة." },
+              { h: "3. المعيقات والتحديات البنيوية", t: "يعاني من تباين في النمو والمديونية بين الشمال والجنوب، شيخوخة السكان وتراجع اليد العاملة، بطء التوافق السياسي في الملفات الخارجية، وتداعيات خروج بريطانيا والتوترات الأمنية والطاقية." }
+            ],
+            terms: [
+              { k: "الاندماج الجهوي", v: "مسار تنسيق وتوحيد الأسواق والسياسات بين دول متقاربة جغرافياً لتعزيز التنافسية." },
+              { k: "الأورو", v: "العملة الموحدة المعتمدة لدى أغلب دول الاتحاد الأوروبي لتسهيل المبادلات والاستثمار." }
+            ],
+            summary: "منح الاندماج الأوروبي وزناً اقتصادياً كبيراً، غير أن استدامته تتطلب تماسكاً داخلياً وتجدداً ديمغرافياً."
+          },
+          {
+            id: "g-m2-l3",
+            title: "3. الصين: قوة اقتصادية صاعدة",
+            intro: "حققت الصين تحولاً اقتصادياً سريعاً منذ أواخر السبعينيات، لتصبح «مصنع العالم» وقوة صاعدة ذات تأثير متنامٍ في التجارة، الاستثمار، وسلاسل القيمة العالمية.",
+            chapters: [
+              { h: "1. أسس النمو والانفتاح الاقتصادي", t: "اعتمدت على إصلاحات تدريجية شملت فك الارتباط بالانغلاق، إحداث المناطق الاقتصادية الخاصة، تطوير الموانئ والسكك واللوجستيك، واستقطاب الاستثمارات الأجنبية المباشرة مع نقل التكنولوجيا." },
+              { h: "2. مظاهر الصعود والمكانة العالمية", t: "تتصدر صادرات السلع المصنعة، وتتوسع في الصناعات المتقدمة، السيارات الكهربائية، والطاقات المتجددة. كما تعزز حضورها الجيواقتصادي عبر مبادرات الربط مثل «الحزام والطريق» والتمويل التنموي." },
+              { h: "3. التحديات الداخلية والخارجية", t: "تواجه تباطؤاً ديمغرافياً وشيخوخة متسارعة، فوارق تنموية بين الساحل والداخل، ضغوطاً بيئية، وإعادة هيكلة عقارية ومالية، إضافة إلى حواجز جمركية وتكنولوجية خارجية." }
+            ],
+            terms: [
+              { k: "قوة صاعدة", v: "اقتصاد نامٍ يشهد نمواً متسارعاً وتزايداً واضحاً في حصته من الناتج والتجارة العالميين." },
+              { k: "المناطق الاقتصادية الخاصة", v: "مجالات مجهزة بحوافز ضريبية وجمركية وبنية تحتية لجذب الاستثمار والتصدير." }
+            ],
+            summary: "جمعت الصين بين التخطيط والانفتاح لتحقيق صعود اقتصادي لافت، مع رهانات التوازن الداخلي والبيئي."
+          }
+        ]
+      }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const active = ["m1", "m2", "all"].includes(params.get("module")) ? params.get("module") : "all";
+    document.querySelectorAll("#module-tabs .tab").forEach(a => a.classList.toggle("active", a.dataset.m === active));
+
+    const doneSet = new Set(JSON.parse(localStorage.getItem("hg_done_lessons") || "[]"));
+    const modules = active === "all" ? DATA : DATA.filter(m => m.id === active);
+
+    const toc = document.getElementById("toc");
+    const content = document.getElementById("content");
+
+    toc.innerHTML = modules.flatMap(m => m.lessons.map(l => `<a class="${m.id}-link" href="#${l.id}">${m.badge} • ${l.title}</a>`)).join("");
+    content.innerHTML = modules.map(m => `
+      <h2 class="module-title ${m.id}"><span class="lesson-chip">${m.badge}</span> ${m.title}</h2>
+      ${m.lessons.map(l => `
+        <article class="lesson ${m.id}" id="${l.id}">
+          <div class="lesson-head">
+            <div class="lesson-title-wrap">
+              <span class="lesson-chip">${m.badge}</span>
+              <h3>${l.title}</h3>
+            </div>
+            <button type="button" class="done-btn ${doneSet.has(l.id) ? "is-done" : ""}" data-id="${l.id}">
+              ${doneSet.has(l.id) ? "✓ تمت المراجعة" : "تحديد كمنجز"}
+            </button>
+          </div>
+          <p><strong>مقدمة:</strong> ${l.intro}</p>
+          ${l.chapters.map(c => `<h4>${c.h}</h4><p>${c.t}</p>`).join("")}
+          <div class="terms"><strong>مصطلحات:</strong><ul>${l.terms.map(t => `<li><strong>${t.k}:</strong> ${t.v}</li>`).join("")}</ul></div>
+          <p class="summary"><strong>خلاصة:</strong> ${l.summary}</p>
+        </article>
+      `).join("")}
+    `).join("");
+
+    content.addEventListener("click", (e) => {
+      const btn = e.target.closest(".done-btn");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+      localStorage.setItem("hg_done_lessons", JSON.stringify([...doneSet]));
+      btn.classList.toggle("is-done", doneSet.has(id));
+      btn.textContent = doneSet.has(id) ? "✓ تمت المراجعة" : "تحديد كمنجز";
+    });
+  </script>
+</body>
+</html>

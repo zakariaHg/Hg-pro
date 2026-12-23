@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>نماذج الامتحانات — H&G Pro</title>
+  <style>
+    :root { --bg: #0b1120; --surface: #111827; --card: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #f59e0b; --history: #38bdf8; --geo: #34d399; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.85; padding: 20px 16px 64px; }
+    .wrap { max-width: 940px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .nav-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 7px 16px; border-radius: 999px; cursor: pointer; font-size: 0.9rem; }
+    .filter-btn.active { background: var(--accent); color: #0b1120; border-color: var(--accent); font-weight: 700; }
+    .exam-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
+    .exam-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
+    .exam-head h2 { margin: 0; font-size: 1.2rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+    .badge.history { background: rgba(56, 189, 248, 0.15); color: var(--history); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge.geo { background: rgba(52, 211, 153, 0.15); color: var(--geo); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .doc { background: var(--bg); border-right: 4px solid var(--accent); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; color: #e2e8f0; }
+    .doc small { display: block; color: var(--muted); margin-top: 6px; }
+    .questions { margin: 14px 0; padding-right: 20px; color: #cbd5e1; }
+    .questions li { margin-bottom: 8px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-size: 0.9rem; }
+    .btn.done { background: rgba(52, 211, 153, 0.16); border-color: var(--geo); color: var(--geo); font-weight: 700; }
+    .key-box { display: none; margin-top: 14px; background: #0f172a; border: 1px dashed #64748b; border-radius: 12px; padding: 16px; color: #e2e8f0; }
+    .key-box.open { display: block; }
+    .key-box ul { margin: 8px 0 0; padding-right: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="nav-links">
+        <a class="back" href="./index.html">← الرئيسية</a>
+        <a class="back" href="./exercises.html">التمارين</a>
+      </div>
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all">الكل (4)</button>
+        <button type="button" class="filter-btn" data-filter="history">التاريخ (2)</button>
+        <button type="button" class="filter-btn" data-filter="geo">الجغرافيا (2)</button>
+      </div>
+    </div>
+
+    <h1>نماذج الامتحانات الجهوية</h1>
+    <div id="exams-list"></div>
+  </div>
+
+  <script>
+    const EXAMS = [
+      {
+        id: "ex-h-1",
+        subject: "history",
+        label: "التاريخ",
+        title: "نموذج 1: التنافس الإمبريالي والحرب العالمية الأولى",
+        meta: "المدة المقترحة: 60 دقيقة • المجزوءة الأولى • اشتغال بالوثائق (10 نقط)",
+        docs: [
+          { title: "الوثيقة 1", text: "أدى السباق نحو المستعمرات وتراكم التحالفات العسكرية في أوروبا إلى جعل أي أزمة إقليمية قابلة للتحول إلى صدام شامل يمس مصالح القوى الكبرى.", source: "مرجع تاريخي بتصرف" },
+          { title: "الوثيقة 2", text: "بعد اغتيال ولي عهد النمسا في يونيو 1914، تفعلت الالتزامات العسكرية بين الدول الأوروبية، فاندلعت الحرب العالمية الأولى التي استنزفت الموارد البشرية والاقتصادية للقارة.", source: "نص تاريخي مقتضب" }
+        ],
+        questions: [
+          "ضع الوثيقتين في سياقهما التاريخي (الزمن، المكان، الموضوع).",
+          "استخرج من الوثيقتين العوامل المفسرة لاندلاع الحرب العالمية الأولى.",
+          "ركّب فكرة أساس للوثيقتين، ثم أبرز أبرز انعكاسات الحرب على مكانة أوروبا."
+        ],
+        key: [
+          "السياق: أواخر القرن 19 وبداية القرن 20 / أوروبا والعالم / التنافس الإمبريالي واندلاع الحرب العالمية الأولى.",
+          "العوامل: السباق نحو المستعمرات، التحالفات العسكرية، واغتيال ولي عهد النمسا (1914).",
+          "النتائج: خسائر بشرية ومادية كبرى، تراجع الهيمنة الأوروبية، وصعود قوى جديدة."
+        ]
+      },
+      {
+        id: "ex-h-2",
+        subject: "history",
+        label: "التاريخ",
+        title: "نموذج 2: نظام الحماية ونضال الاستقلال بالمغرب",
+        meta: "المدة المقترحة: 60 دقيقة • المجزوءة الثانية • موضوع مقالي (10 نقط)",
+        docs: [
+          { title: "توجيه الموضوع", text: "تداخلت أجهزة الاستغلال الاستعماري في عهد الحماية مع تصاعد المقاومة المغربية التي انتقلت من الكفاح المسلح إلى العمل السياسي ثم ثورة الملك والشعب." }
+        ],
+        questions: [
+          "المقدمة: طرح الإشكالية وضبط الإطار الزمني والمجالي.",
+          "العرض: إبراز مظاهر الاستغلال الاستعماري، ثم تتبع مراحل نضال المغرب من أجل الاستقلال واستكمال الوحدة الترابية.",
+          "الخاتمة: تركيب واستخلاص دلالات التحام العرش والشعب."
+        ],
+        key: [
+          "الاستغلال: انتزاع الأراضي، احتكار المعادن والتجارة، وتوجيه البنيات.",
+          "النضال: المقاومة المسلحة، وثيقة 1944، نفي 1953 واستقلال 1956، ثم استرجاع الأقاليم الجنوبية (1975–1979)."
+        ]
+      },
+      {
+        id: "ex-g-1",
+        subject: "geo",
+        label: "الجغرافيا",
+        title: "نموذج 1: المجال المغربي وتدبير الموارد الطبيعية والبشرية",
+        meta: "المدة المقترحة: 60 دقيقة • المجزوءة الأولى • اشتغال بالوثائق (10 نقط)",
+        docs: [
+          { title: "الوثيقة 1", text: "يعرف المجال المغربي تفاوتاً واضحاً في توزيع التساقطات والموارد المائية، إلى جانب ضغط متزايد على الغطاء الغابوي والتربة بفعل التغيرات المناخية والاستغلال المكثف." }
+        ],
+        questions: [
+          "حدد الإشكالية الجغرافية التي تعالجها الوثيقة.",
+          "صف وضعية الموارد الطبيعية بالمغرب، ثم فسّرها بعوامل طبيعية وبشرية.",
+          "اذكر ثلاث تدابير أو برامج اعتمدها المغرب لتدبير موارده وحماية الفئات الهشة."
+        ],
+        key: [
+          "الإشكالية: تحديات تدبير الموارد الطبيعية والبشرية بالمغرب.",
+          "التفسير: الجفاف والتفاوت المناخي، النمو السكاني، والضغط على المجال.",
+          "التدابير: السدود وتحلية المياه، استراتيجية الجيل الأخضر، والمبادرة الوطنية للتنمية البشرية (INDH)."
+        ]
+      },
+      {
+        id: "ex-g-2",
+        subject: "geo",
+        label: "الجغرافيا",
+        title: "نموذج 2: الاتحاد الأوروبي والصين في النظام الاقتصادي العالمي",
+        meta: "المدة المقترحة: 60 دقيقة • المجزوءة الثانية • موضوع مقالي (10 نقط)",
+        docs: [
+          { title: "توجيه الموضوع", text: "تتباين أسس القوة والتحديات بين الاندماج الجهوي الأوروبي وصعود الاقتصاد الصيني داخل العولمة." }
+        ],
+        questions: [
+          "المقدمة: إبراز مكانة التكتلات والقوى الصاعدة.",
+          "العرض: مقارنة مظاهر القوة لدى الاتحاد الأوروبي والصين، وتحديد التحديات المشتركة والخاصة بكل منهما.",
+          "الخاتمة: خلاصة حول مستقبل التوازنات الاقتصادية العالمية."
+        ],
+        key: [
+          "الاتحاد الأوروبي: السوق الموحدة والأورو مقابل شيخوخة السكان وتفاوت النمو.",
+          "الصين: الانفتاح والمناطق الاقتصادية الخاصة والربط اللوجستي مقابل التحديات الديمغرافية والبيئية."
+        ]
+      }
+    ];
+
+    const doneSet = new Set(JSON.parse(localStorage.getItem("hg_done_exams") || "[]"));
+    let currentFilter = "all";
+
+    function render() {
+      const list = document.getElementById("exams-list");
+      const items = currentFilter === "all" ? EXAMS : EXAMS.filter(e => e.subject === currentFilter);
+      list.innerHTML = items.map(ex => `
+        <article class="exam-card" data-id="${ex.id}">
+          <div class="exam-head">
+            <div>
+              <h2>${ex.title}</h2>
+              <div class="meta">${ex.meta}</div>
+            </div>
+            <span class="badge ${ex.subject}">${ex.label}</span>
+          </div>
+          ${ex.docs.map(d => `
+            <div class="doc">
+              <strong>${d.title}:</strong> ${d.text}
+              ${d.source ? `<small>المصدر: ${d.source}</small>` : ""}
+            </div>
+          `).join("")}
+          <strong>الأسئلة / المطلوب:</strong>
+          <ol class="questions">${ex.questions.map(q => `<li>${q}</li>`).join("")}</ol>
+          <div class="actions">
+            <button type="button" class="btn toggle-key">إظهار / إخفاء عناصر الإجابة</button>
+            <button type="button" class="btn toggle-done ${doneSet.has(ex.id) ? "done" : ""}">
+              ${doneSet.has(ex.id) ? "✓ تم إنجاز النموذج" : "تحديد كمنجز"}
+            </button>
+          </div>
+          <div class="key-box">
+            <strong>عناصر الإجابة المقترحة:</strong>
+            <ul>${ex.key.map(k => `<li>${k}</li>`).join("")}</ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    document.getElementById("exams-list").addEventListener("click", (e) => {
+      const card = e.target.closest(".exam-card");
+      if (!card) return;
+      const id = card.dataset.id;
+
+      if (e.target.closest(".toggle-key")) {
+        card.querySelector(".key-box").classList.toggle("open");
+      }
+      if (e.target.closest(".toggle-done")) {
+        if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+        localStorage.setItem("hg_done_exams", JSON.stringify([...doneSet]));
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -3,39 +3,245 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1a365d" />
-  <link rel="manifest" href="/manifest.json" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="H&G Pro" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
-  <title>H&amp;G Pro | Zakaria Eddouaouis</title>
+  <meta name="theme-color" content="#131c2b" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>H&G Pro — الأولى باك علوم</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    :root {
+      --bg: #131c2b;
+      --surface: #192436;
+      --card: #223149;
+      --border: #334663;
+      --text: #f1f5f9;
+      --muted: #a6b6cc;
+      --accent: #5cc8f8;
+      --accent-2: #4fd1a5;
+      --amber: #f3c453;
+    }
+    * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      background: linear-gradient(160deg, #1a365d, #0f172a); color: #fff; padding: 20px;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #21344f 0%, var(--bg) 62%);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 20px 16px 52px;
     }
-    .box {
-      width: 100%; max-width: 460px; background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 28px 22px; text-align: center;
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    /* رمز الزليج المغربي الهندسي في أعلى الصفحة */
+    .zellige-strip {
+      height: 22px;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(92, 200, 248, 0.28);
+      margin-bottom: 16px;
+      opacity: 0.94;
+      background-color: #162030;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24' viewBox='0 0 72 24'%3E%3Cg fill='none' stroke-width='1.35'%3E%3Cpath stroke='%235cc8f8' d='M12 2l6 6-6 6-6-6zM36 2l6 6-6 6-6-6zM60 2l6 6-6 6-6-6z'/%3E%3Cpath stroke='%234fd1a5' d='M12 10l6 6-6 6-6-6zM36 10l6 6-6 6-6-6zM60 10l6 6-6 6-6-6z'/%3E%3Ccircle cx='24' cy='12' r='3' stroke='%23f3c453'/%3E%3Ccircle cx='48' cy='12' r='3' stroke='%23f3c453'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+      box-shadow: 0 6px 20px rgba(9, 15, 25, 0.35);
     }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; }
-    p { margin: 0 0 22px; color: #cbd5e1; font-size: 0.95rem; }
-    .btn {
-      display: block; width: 100%; padding: 15px; margin-bottom: 12px; border-radius: 12px;
-      text-decoration: none; font-weight: 700; font-size: 1rem; transition: 0.2s;
+
+    .hero {
+      background: rgba(25, 36, 54, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
-    .btn-1bac { background: #d69e2e; color: #1a202c; }
-    .btn-2bac { background: #ffffff; color: #1a365d; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border); object-fit: cover; }
+    .brand h1 { margin: 0; font-size: 1.45rem; color: var(--accent); }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .author-line {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #dbeafe;
+      background: rgba(92, 200, 248, 0.12);
+      border: 1px solid rgba(92, 200, 248, 0.28);
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .author-name { direction: ltr; unicode-bidi: isolate; font-weight: 700; color: #7dd3fc; }
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    .btn-reset {
+      background: transparent;
+      border: 1px solid #526a8d;
+      color: #dbe5f2;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .subject-head { display: flex; justify-content: space-between; align-items: center; }
+    .subject-head h2 { margin: 0; font-size: 1.2rem; }
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(92, 200, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(92, 200, 248, 0.35);
+    }
+    .tag.green { background: rgba(79, 209, 165, 0.14); color: var(--accent-2); border-color: rgba(79, 209, 165, 0.35); }
+    .tag.amber { background: rgba(243, 196, 83, 0.14); color: var(--amber); border-color: rgba(243, 196, 83, 0.35); }
+    .module-link {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: 0.2s ease;
+    }
+    .module-link:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .module-link strong { display: block; font-size: 1rem; margin-bottom: 4px; }
+    .module-link span { display: block; color: var(--muted); font-size: 0.86rem; }
+    .all-link {
+      margin-top: auto;
+      text-align: center;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding-top: 4px;
+    }
+    .all-link.green { color: var(--accent-2); }
+    .all-link.amber { color: var(--amber); }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>H&amp;G Pro | Zakaria Eddouaouis</h1>
-    <p>اختر المستوى الدراسي للدخول إلى الدروس والمفاهيم والتمارين</p>
-    <a class="btn btn-1bac" href="/1bac.html">📘 الأولى بكالوريا علوم (الامتحان الجهوي)</a>
-    <a class="btn btn-2bac" href="/2bac.html">📗 الثانية بكالوريا آداب (الامتحان الوطني)</a>
+  <div class="wrap">
+    <div class="zellige-strip" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="brand">
+        <img src="./icon-192.png" alt="H&G Pro" onerror="this.style.display='none'" />
+        <div>
+          <h1>H&G Pro — الأولى باك علوم</h1>
+          <p>منصة مراجعة منظمة: التاريخ، الجغرافيا، التمارين، ونماذج الامتحانات</p>
+          <div class="author-line">
+            <span>إعداد:</span>
+            <span class="author-name">zakaria eddouaouis</span>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <span class="pill" id="lessons-pill">الدروس: 0 / 14</span>
+        <span class="pill" id="exams-pill">الامتحانات: 0 / 4</span>
+        <button type="button" class="btn-reset" id="reset-cache-btn">تحديث الكاش</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="subject-card">
+        <div class="subject-head">
+          <h2>التاريخ</h2>
+          <span class="tag">8 دروس</span>
+        </div>
+        <a class="module-link" href="./history.html?module=m1">
+          <strong>المجزوءة الأولى</strong>
+          <span>التحولات الكبرى في العالم (القرن 19 وبداية القرن 20) • 4 دروس</span>
+        </a>
+        <a class="module-link" href="./history.html?module=m2">
+          <strong>المجزوءة الثانية</strong>
+          <span>أوروبا، أزمة 1929، نظام الحماية ونضال الاستقلال • 4 دروس</span>
+        </a>
+        <a class="all-link" href="./history.html?module=all">عرض جميع دروس التاريخ ←</a>
+      </section>
+
+      <section class="subject-card">
+        <div class="subject-head">
+          <h2>الجغرافيا</h2>
+          <span class="tag green">6 دروس</span>
+        </div>
+        <a class="module-link" href="./geography.html?module=m1">
+          <strong>المجزوءة الأولى</strong>
+          <span>مقاربات كبرى لتناول المجال العالمي • 3 دروس</span>
+        </a>
+        <a class="module-link" href="./geography.html?module=m2">
+          <strong>المجزوءة الثانية</strong>
+          <span>نماذج من اقتصادات متباينة وتحديات العولمة • 3 دروس</span>
+        </a>
+        <a class="all-link green" href="./geography.html?module=all">عرض جميع دروس الجغرافيا ←</a>
+      </section>
+
+      <section class="subject-card">
+        <div class="subject-head">
+          <h2>التمارين والامتحانات</h2>
+          <span class="tag amber">تطبيقي</span>
+        </div>
+        <a class="module-link" href="./exercises.html?tab=mcq">
+          <strong>التمارين والأنشطة</strong>
+          <span>اختبارات QCM، بنك المصطلحات، ومنهجية الاشتغال بالوثائق</span>
+        </a>
+        <a class="module-link" href="./exams.html">
+          <strong>نماذج الامتحانات الجهوية</strong>
+          <span>4 نماذج (تاريخ وجغرافيا) مع عناصر الإجابة</span>
+        </a>
+        <a class="all-link amber" href="./exercises.html?tab=terms">الانتقال إلى بنك المصطلحات ←</a>
+      </section>
+    </main>
   </div>
+
+  <script>
+    const doneLessons = JSON.parse(localStorage.getItem("hg_done_lessons") || "[]");
+    const doneExams = JSON.parse(localStorage.getItem("hg_done_exams") || "[]");
+    document.getElementById("lessons-pill").textContent = `الدروس: ${doneLessons.length} / 14`;
+    document.getElementById("exams-pill").textContent = `الامتحانات: ${doneExams.length} / 4`;
+
+    document.getElementById("reset-cache-btn").addEventListener("click", async () => {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+      location.reload();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
